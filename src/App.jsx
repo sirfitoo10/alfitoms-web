@@ -190,46 +190,6 @@ function Tilt({ children, className = "", max = 10 }) {
 
 export default function App() {
   const [roleIdx, setRoleIdx] = useState(0);
-  const [toast, setToast] = useState("");
-  const toastTimer = useRef(null);
-
-  const showToast = (msg) => {
-    setToast(msg);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(""), 2200);
-  };
-
-  const copyText = async (text, msg) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(msg);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(msg);
-      } catch {
-        showToast(text);
-      }
-      document.body.removeChild(ta);
-    }
-  };
-
-  const shareSite = async () => {
-    const url = "https://alfitoms-web.vercel.app";
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "Alfito Muzzamil — Web3 Builder", url });
-      } catch {
-        /* user closed the share sheet */
-      }
-    } else {
-      copyText(url, "Link web disalin!");
-    }
-  };
 
   useEffect(() => {
     const id = setInterval(() => setRoleIdx((i) => (i + 1) % ROLES.length), 2400);
@@ -264,18 +224,11 @@ export default function App() {
       <ParticleField />
 
       <header className="nav">
-        <div className="nav-right">
-          <nav className="nav-links">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#connect">Connect</a>
-          </nav>
-          <div className="nav-actions">
-            <button className="util-btn" onClick={shareSite} title="Bagikan web ini">
-              ↗ <span className="util-label">Bagikan</span>
-            </button>
-          </div>
-        </div>
+        <nav className="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#connect">Connect</a>
+        </nav>
       </header>
 
       <main id="top">
@@ -390,7 +343,6 @@ export default function App() {
         <p>© 2026 Alfito Muzzamil — Indonesia. Built on-chain, deployed on Vercel.</p>
       </footer>
 
-      {toast && <div className="toast">{toast}</div>}
     </div>
   );
 }
