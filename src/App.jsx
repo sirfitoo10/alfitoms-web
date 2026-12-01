@@ -157,75 +157,6 @@ function ParticleField() {
   return <canvas ref={ref} className="particles" aria-hidden="true" />;
 }
 
-/* live ETH price + WIB clock shown in the navbar — tap the pill to refresh */
-function LiveBar() {
-  const [eth, setEth] = useState(null);
-  const [time, setTime] = useState("");
-  const [spin, setSpin] = useState(false);
-  const fetchRef = useRef(null);
-
-  useEffect(() => {
-    let dead = false;
-    const fetchEth = async () => {
-      try {
-        const r = await fetch("https://api.coinbase.com/v2/prices/ETH-USD/spot");
-        const j = await r.json();
-        if (!dead) setEth(parseFloat(j.data.amount));
-      } catch {
-        try {
-          const r2 = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT");
-          const j2 = await r2.json();
-          if (!dead) setEth(parseFloat(j2.price));
-        } catch {
-          /* keep last value */
-        }
-      }
-    };
-    fetchRef.current = fetchEth;
-    fetchEth();
-    const priceId = setInterval(fetchEth, 30000);
-    const tickClock = () =>
-      setTime(
-        new Date().toLocaleTimeString("en-GB", {
-          timeZone: "Asia/Jakarta",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        })
-      );
-    tickClock();
-    const clockId = setInterval(tickClock, 1000);
-    return () => {
-      dead = true;
-      clearInterval(priceId);
-      clearInterval(clockId);
-    };
-  }, []);
-
-  const onTap = () => {
-    if (fetchRef.current) fetchRef.current();
-    setSpin(true);
-    setTimeout(() => setSpin(false), 700);
-  };
-
-  return (
-    <button className="livebar" onClick={onTap} title="Harga ETH live — ketuk untuk refresh">
-      <span className="live-dot" />
-      <span className="live-eth">
-        ETH{" "}
-        <b>
-          {eth
-            ? "$" + eth.toLocaleString("en-US", { maximumFractionDigits: 0 })
-            : "…"}
-        </b>
-      </span>
-      <span className={`live-refresh ${spin ? "spinning" : ""}`}>↻</span>
-      <span className="live-sep">•</span>
-      <span className="live-clock">{time} WIB</span>
-    </button>
-  );
-}
-
 /* pointer-driven 3D tilt wrapper */
 function Tilt({ children, className = "", max = 10 }) {
   const ref = useRef(null);
@@ -261,27 +192,7 @@ export default function App() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [toast, setToast] = useState("");
   const [animOff, setAnimOff] = useState(false);
-  const [musicOn, setMusicOn] = useState(false);
   const toastTimer = useRef(null);
-  const audioRef = useRef(null);
-
-  const toggleMusic = () => {
-    if (!audioRef.current) {
-      const a = new Audio("/music.mp3");
-      a.loop = true;
-      a.volume = 0.7;
-      audioRef.current = a;
-    }
-    const a = audioRef.current;
-    if (musicOn) {
-      a.pause();
-      setMusicOn(false);
-    } else {
-      a.play()
-        .then(() => setMusicOn(true))
-        .catch(() => showToast("Musik belum bisa diputar"));
-    }
-  };
 
   const showToast = (msg) => {
     setToast(msg);
@@ -354,7 +265,9 @@ export default function App() {
       <ParticleField />
 
       <header className="nav">
-        <LiveBar />
+        <a className="brand" href="#top" title="Kembali ke atas">
+          ⚡ ALFITO<span className="brand-dot">.</span>
+        </a>
         <div className="nav-right">
           <nav className="nav-links">
             <a href="#about">About</a>
@@ -380,11 +293,11 @@ export default function App() {
               {animOff ? "▶" : "⏸"} <span className="util-label">3D</span>
             </button>
             <button
-              className={`util-btn ${musicOn ? "playing" : ""}`}
-              onClick={toggleMusic}
-              title={musicOn ? "Matikan musik latar" : "Putar musik latar"}
+              className="util-btn"
+              onClick={() => copyText("CONSO-GR1N1", "Kode CONSO tersalin: CONSO-GR1N1")}
+              title="Salin kode referral CONSO — Prompt-to-Earn, kumpulin ZAPs"
             >
-              {musicOn ? "⏸" : "♪"} <span className="util-label">Musik</span>
+              ⚡ <span className="util-label">Kode CONSO</span>
             </button>
           </div>
         </div>

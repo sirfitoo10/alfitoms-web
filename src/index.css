@@ -617,83 +617,27 @@ a {
   }
 }
 
-/* ---------- navbar live bar (ETH price + WIB clock) ---------- */
-.livebar {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--panel-border);
-  background: var(--panel);
+/* ---------- navbar brand ---------- */
+.brand {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 0.88rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
-  animation: pulseDot 1.8s ease-in-out infinite;
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.82); }
-}
-
-.live-eth b {
-  color: var(--cyan);
+  font-size: 1.05rem;
   font-weight: 700;
-}
-
-.live-sep {
-  opacity: 0.5;
-}
-
-.live-clock {
+  letter-spacing: 0.14em;
   color: var(--text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-@media (max-width: 560px) {
-  .livebar {
-    font-size: 0.78rem;
-    padding: 7px 12px;
-    gap: 7px;
-  }
+.brand:hover {
+  color: var(--cyan);
+}
+
+.brand-dot {
+  color: var(--cyan);
 }
 
 /* ---------- interactive navbar utilities ---------- */
-button.livebar {
-  cursor: pointer;
-  font-family: "Space Grotesk", sans-serif;
-}
-
-button.livebar:active {
-  transform: scale(0.97);
-}
-
-.live-refresh {
-  display: inline-block;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
-.live-refresh.spinning {
-  animation: spinOnce 0.7s ease;
-}
-
-@keyframes spinOnce {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
 
 .nav-right {
   display: flex;
@@ -729,12 +673,6 @@ button.livebar:active {
   transform: scale(0.94);
 }
 
-.util-btn.playing {
-  border-color: rgba(52, 211, 153, 0.65);
-  background: rgba(52, 211, 153, 0.14);
-  color: #6ee7b7;
-}
-
 .toast {
   position: fixed;
   left: 50%;
@@ -761,8 +699,7 @@ button.livebar:active {
 /* pause switch for all 3D motion */
 .paused .cube,
 .paused .orb,
-.paused .chip,
-.paused .live-dot {
+.paused .chip {
   animation-play-state: paused;
 }
 
