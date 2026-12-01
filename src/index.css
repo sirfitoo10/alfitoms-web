@@ -219,38 +219,6 @@ a {
   font-size: 1.02rem;
 }
 
-.hero-cta {
-  margin-top: 36px;
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.btn {
-  padding: 14px 28px;
-  border-radius: 14px;
-  font-weight: 600;
-  font-size: 0.98rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn-primary {
-  background: linear-gradient(92deg, #0891b2, #c026d3);
-  color: #fff;
-  box-shadow: 0 10px 32px rgba(34, 211, 238, 0.28);
-}
-
-.btn-ghost {
-  border: 1px solid var(--panel-border);
-  background: var(--panel);
-  color: var(--text);
-}
-
 /* ---------- sections ---------- */
 .section {
   max-width: 1080px;

@@ -262,14 +262,6 @@ export default function App() {
             meme coins. I farm testnets, discover early projects before they trend, and
             build Solidity smart contracts and AI agents that work on-chain.
           </p>
-          <div className="hero-cta reveal">
-            <a className="btn btn-primary" href="https://github.com/sirfitoo10" target="_blank" rel="noreferrer">
-              GitHub — sirfitoo10
-            </a>
-            <a className="btn btn-ghost" href="https://t.me/alfitoms" target="_blank" rel="noreferrer">
-              Telegram — @alfitoms
-            </a>
-          </div>
 
           <div className="float-chips" aria-hidden="true">
             <span className="chip chip-1">Testnet Farmer</span>
