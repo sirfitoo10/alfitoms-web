@@ -112,7 +112,7 @@ a {
   top: 0;
   z-index: 10;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   padding: 18px 6vw;
   backdrop-filter: blur(14px);
@@ -615,26 +615,6 @@ a {
   .cube, .chip, .orb, .role-rotator {
     animation: none;
   }
-}
-
-/* ---------- navbar brand ---------- */
-.brand {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.brand:hover {
-  color: var(--cyan);
-}
-
-.brand-dot {
-  color: var(--cyan);
 }
 
 /* ---------- interactive navbar utilities ---------- */

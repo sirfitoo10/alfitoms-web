@@ -265,9 +265,6 @@ export default function App() {
       <ParticleField />
 
       <header className="nav">
-        <a className="brand" href="#top" title="Kembali ke atas">
-          ⚡ ALFITO<span className="brand-dot">.</span>
-        </a>
         <div className="nav-right">
           <nav className="nav-links">
             <a href="#about">About</a>
