@@ -261,7 +261,27 @@ export default function App() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [toast, setToast] = useState("");
   const [animOff, setAnimOff] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
   const toastTimer = useRef(null);
+  const audioRef = useRef(null);
+
+  const toggleMusic = () => {
+    if (!audioRef.current) {
+      const a = new Audio("/music.mp3");
+      a.loop = true;
+      a.volume = 0.7;
+      audioRef.current = a;
+    }
+    const a = audioRef.current;
+    if (musicOn) {
+      a.pause();
+      setMusicOn(false);
+    } else {
+      a.play()
+        .then(() => setMusicOn(true))
+        .catch(() => showToast("Musik belum bisa diputar"));
+    }
+  };
 
   const showToast = (msg) => {
     setToast(msg);
@@ -358,6 +378,13 @@ export default function App() {
               title={animOff ? "Jalankan animasi 3D" : "Jeda animasi 3D"}
             >
               {animOff ? "▶" : "⏸"} <span className="util-label">3D</span>
+            </button>
+            <button
+              className={`util-btn ${musicOn ? "playing" : ""}`}
+              onClick={toggleMusic}
+              title={musicOn ? "Matikan musik latar" : "Putar musik latar"}
+            >
+              {musicOn ? "⏸" : "♪"} <span className="util-label">Musik</span>
             </button>
           </div>
         </div>

@@ -729,6 +729,12 @@ button.livebar:active {
   transform: scale(0.94);
 }
 
+.util-btn.playing {
+  border-color: rgba(52, 211, 153, 0.65);
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+}
+
 .toast {
   position: fixed;
   left: 50%;
