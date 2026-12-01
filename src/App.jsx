@@ -191,7 +191,6 @@ function Tilt({ children, className = "", max = 10 }) {
 export default function App() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [toast, setToast] = useState("");
-  const [animOff, setAnimOff] = useState(false);
   const toastTimer = useRef(null);
 
   const showToast = (msg) => {
@@ -255,7 +254,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className={`page ${animOff ? "paused" : ""}`}>
+    <div className="page">
       <div className="bg" aria-hidden="true">
         <div className="orb orb-a" />
         <div className="orb orb-b" />
@@ -274,20 +273,6 @@ export default function App() {
           <div className="nav-actions">
             <button className="util-btn" onClick={shareSite} title="Bagikan web ini">
               ↗ <span className="util-label">Bagikan</span>
-            </button>
-            <button
-              className="util-btn"
-              onClick={() => copyText("@alfitoms", "Telegram @alfitoms disalin!")}
-              title="Salin username Telegram"
-            >
-              ⧉ <span className="util-label">Salin TG</span>
-            </button>
-            <button
-              className="util-btn"
-              onClick={() => setAnimOff((v) => !v)}
-              title={animOff ? "Jalankan animasi 3D" : "Jeda animasi 3D"}
-            >
-              {animOff ? "▶" : "⏸"} <span className="util-label">3D</span>
             </button>
           </div>
         </div>
