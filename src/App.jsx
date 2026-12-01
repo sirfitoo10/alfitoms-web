@@ -292,13 +292,6 @@ export default function App() {
             >
               {animOff ? "▶" : "⏸"} <span className="util-label">3D</span>
             </button>
-            <button
-              className="util-btn"
-              onClick={() => copyText("CONSO-GR1N1", "Kode CONSO tersalin: CONSO-GR1N1")}
-              title="Salin kode referral CONSO — Prompt-to-Earn, kumpulin ZAPs"
-            >
-              ⚡ <span className="util-label">Kode CONSO</span>
-            </button>
           </div>
         </div>
       </header>
