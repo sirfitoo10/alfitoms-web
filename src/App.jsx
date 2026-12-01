@@ -261,8 +261,9 @@ export default function App() {
             </span>
           </div>
           <p className="hero-sub reveal">
-            Crypto • Airdrop • Degen Meme Coins — and the code behind them. I hunt early
-            opportunities on-chain and build the agents and contracts that chase them.
+            Web3 builder from Indonesia — deep into crypto, airdrop hunting, and degen
+            meme coins. I farm testnets, discover early projects before they trend, and
+            build Solidity smart contracts and AI agents that work on-chain.
           </p>
           <div className="hero-cta reveal">
             <a className="btn btn-primary" href="https://github.com/sirfitoo10" target="_blank" rel="noreferrer">
