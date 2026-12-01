@@ -616,3 +616,55 @@ a {
     animation: none;
   }
 }
+
+/* ---------- navbar live bar (ETH price + WIB clock) ---------- */
+.livebar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.88rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.82); }
+}
+
+.live-eth b {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.live-sep {
+  opacity: 0.5;
+}
+
+.live-clock {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .livebar {
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    gap: 7px;
+  }
+}

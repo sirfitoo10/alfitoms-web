@@ -157,6 +157,65 @@ function ParticleField() {
   return <canvas ref={ref} className="particles" aria-hidden="true" />;
 }
 
+/* live ETH price + WIB clock shown in the navbar */
+function LiveBar() {
+  const [eth, setEth] = useState(null);
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    let dead = false;
+    const fetchEth = async () => {
+      try {
+        const r = await fetch("https://api.coinbase.com/v2/prices/ETH-USD/spot");
+        const j = await r.json();
+        if (!dead) setEth(parseFloat(j.data.amount));
+      } catch {
+        try {
+          const r2 = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT");
+          const j2 = await r2.json();
+          if (!dead) setEth(parseFloat(j2.price));
+        } catch {
+          /* keep last value */
+        }
+      }
+    };
+    fetchEth();
+    const priceId = setInterval(fetchEth, 30000);
+    const tickClock = () =>
+      setTime(
+        new Date().toLocaleTimeString("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        })
+      );
+    tickClock();
+    const clockId = setInterval(tickClock, 1000);
+    return () => {
+      dead = true;
+      clearInterval(priceId);
+      clearInterval(clockId);
+    };
+  }, []);
+
+  return (
+    <div className="livebar" title="Live ETH price & Jakarta time">
+      <span className="live-dot" />
+      <span className="live-eth">
+        ETH{" "}
+        <b>
+          {eth
+            ? "$" + eth.toLocaleString("en-US", { maximumFractionDigits: 0 })
+            : "…"}
+        </b>
+      </span>
+      <span className="live-sep">•</span>
+      <span className="live-clock">{time} WIB</span>
+    </div>
+  );
+}
+
 /* pointer-driven 3D tilt wrapper */
 function Tilt({ children, className = "", max = 10 }) {
   const ref = useRef(null);
@@ -224,9 +283,7 @@ export default function App() {
       <ParticleField />
 
       <header className="nav">
-        <a className="logo" href="#top">
-          alfito<span>muzzamil</span>
-        </a>
+        <LiveBar />
         <nav className="nav-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
