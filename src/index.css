@@ -668,3 +668,118 @@ a {
     gap: 7px;
   }
 }
+
+/* ---------- interactive navbar utilities ---------- */
+button.livebar {
+  cursor: pointer;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+button.livebar:active {
+  transform: scale(0.97);
+}
+
+.live-refresh {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.live-refresh.spinning {
+  animation: spinOnce 0.7s ease;
+}
+
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.util-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+
+.util-btn:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.util-btn:active {
+  transform: scale(0.94);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 50;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(13, 16, 32, 0.92);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  animation: toastIn 0.25s ease both;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* pause switch for all 3D motion */
+.paused .cube,
+.paused .orb,
+.paused .chip,
+.paused .live-dot {
+  animation-play-state: paused;
+}
+
+.paused .particles {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .util-label {
+    display: none;
+  }
+
+  .util-btn {
+    padding: 8px 11px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .nav-right {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}

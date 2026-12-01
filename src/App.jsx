@@ -157,10 +157,12 @@ function ParticleField() {
   return <canvas ref={ref} className="particles" aria-hidden="true" />;
 }
 
-/* live ETH price + WIB clock shown in the navbar */
+/* live ETH price + WIB clock shown in the navbar — tap the pill to refresh */
 function LiveBar() {
   const [eth, setEth] = useState(null);
   const [time, setTime] = useState("");
+  const [spin, setSpin] = useState(false);
+  const fetchRef = useRef(null);
 
   useEffect(() => {
     let dead = false;
@@ -179,6 +181,7 @@ function LiveBar() {
         }
       }
     };
+    fetchRef.current = fetchEth;
     fetchEth();
     const priceId = setInterval(fetchEth, 30000);
     const tickClock = () =>
@@ -199,8 +202,14 @@ function LiveBar() {
     };
   }, []);
 
+  const onTap = () => {
+    if (fetchRef.current) fetchRef.current();
+    setSpin(true);
+    setTimeout(() => setSpin(false), 700);
+  };
+
   return (
-    <div className="livebar" title="Live ETH price & Jakarta time">
+    <button className="livebar" onClick={onTap} title="Harga ETH live — ketuk untuk refresh">
       <span className="live-dot" />
       <span className="live-eth">
         ETH{" "}
@@ -210,9 +219,10 @@ function LiveBar() {
             : "…"}
         </b>
       </span>
+      <span className={`live-refresh ${spin ? "spinning" : ""}`}>↻</span>
       <span className="live-sep">•</span>
       <span className="live-clock">{time} WIB</span>
-    </div>
+    </button>
   );
 }
 
@@ -249,6 +259,47 @@ function Tilt({ children, className = "", max = 10 }) {
 
 export default function App() {
   const [roleIdx, setRoleIdx] = useState(0);
+  const [toast, setToast] = useState("");
+  const [animOff, setAnimOff] = useState(false);
+  const toastTimer = useRef(null);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 2200);
+  };
+
+  const copyText = async (text, msg) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(msg);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+  };
+
+  const shareSite = async () => {
+    const url = "https://alfitoms-web.vercel.app";
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Alfito Muzzamil — Web3 Builder", url });
+      } catch {
+        /* user closed the share sheet */
+      }
+    } else {
+      copyText(url, "Link web disalin!");
+    }
+  };
 
   useEffect(() => {
     const id = setInterval(() => setRoleIdx((i) => (i + 1) % ROLES.length), 2400);
@@ -273,7 +324,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="page">
+    <div className={`page ${animOff ? "paused" : ""}`}>
       <div className="bg" aria-hidden="true">
         <div className="orb orb-a" />
         <div className="orb orb-b" />
@@ -284,11 +335,32 @@ export default function App() {
 
       <header className="nav">
         <LiveBar />
-        <nav className="nav-links">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#connect">Connect</a>
-        </nav>
+        <div className="nav-right">
+          <nav className="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#connect">Connect</a>
+          </nav>
+          <div className="nav-actions">
+            <button className="util-btn" onClick={shareSite} title="Bagikan web ini">
+              ↗ <span className="util-label">Bagikan</span>
+            </button>
+            <button
+              className="util-btn"
+              onClick={() => copyText("@alfitoms", "Telegram @alfitoms disalin!")}
+              title="Salin username Telegram"
+            >
+              ⧉ <span className="util-label">Salin TG</span>
+            </button>
+            <button
+              className="util-btn"
+              onClick={() => setAnimOff((v) => !v)}
+              title={animOff ? "Jalankan animasi 3D" : "Jeda animasi 3D"}
+            >
+              {animOff ? "▶" : "⏸"} <span className="util-label">3D</span>
+            </button>
+          </div>
+        </div>
       </header>
 
       <main id="top">
@@ -402,6 +474,8 @@ export default function App() {
       <footer className="footer">
         <p>© 2026 Alfito Muzzamil — Indonesia. Built on-chain, deployed on Vercel.</p>
       </footer>
+
+      {toast && <div className="toast">{toast}</div>}
     </div>
   );
 }
